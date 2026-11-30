@@ -48,13 +48,13 @@ export const institucional = {
         titulo: "La deriva a la empresa asociada",
         texto:
           "Con el número de expediente y la dirección, el equipaje va a la empresa de entrega asociada, que recibe el BDO ya confirmado.",
-        alt: "Ficha del equipaje derivado, esperando conductor",
+        alt: "Ficha del equipaje derivado, con las etapas de la entrega hecha por el socio",
       },
       motorista: {
         titulo: "El conductor recibe el aviso y la asume",
         texto:
-          "El celular avisa con sonido que llegó equipaje nuevo. El conductor asume la entrega, elige la ruta e inicia el viaje, incluso sin internet.",
-        alt: "Tarjeta del equipaje nuevo en el celular del conductor",
+          "El celular avisa con sonido que llegó equipaje nuevo. El conductor asume la entrega, elige la ruta con o sin peajes, sigue por Waze y registra el trayecto, incluso sin internet.",
+        alt: "BDO disponibles para asumir en el celular del conductor",
       },
       acompanhar: {
         titulo: "El pasajero sigue en el mapa",
@@ -64,12 +64,13 @@ export const institucional = {
       comprovante: {
         titulo: "Comprobante en la puerta",
         texto:
-          "Foto, firma y quién recibió, con la posición del celular. Si no se puede entregar, la incidencia queda registrada y se acuerda un nuevo intento.",
+          "Foto de la maleta en la puerta, foto del BDO firmado y quién recibió, con la posición del celular. Si no se puede entregar, la incidencia queda registrada y se acuerda un nuevo intento.",
         alt: "Pantalla de registro del comprobante de entrega",
       },
       fechamento: {
         titulo: "Cierre quincenal listo",
-        texto: "La empresa cierra la quincena con kilómetros, peajes y tarifas calculados, y cada conductor revisa su propio informe.",
+        texto:
+          "La empresa cierra la quincena con kilómetros, peajes y tarifas calculados, programa el pago de cada conductor, y cada uno revisa su propio informe.",
         alt: "Informe quincenal del conductor, con viajes, kilómetros y valores",
       },
     },
@@ -81,21 +82,25 @@ export const institucional = {
     empresa: {
       titulo: "Empresa de entrega",
       itens: [
-        "BDO recibido por correo o de la aerolínea, o pegado por la empresa",
+        "BDO recibido por correo, derivado por la aerolínea o incluido en el panel",
+        "Inicio con plazos, excepciones críticas y conductores en viaje en el mapa",
         "Rutas con alternativas, peajes y trayecto real registrado",
-        "Panel del día, aviso de equipaje nuevo y alerta de emergencia",
+        "Viaje compartido: maletas de la misma dirección en el mismo viaje",
+        "Aviso de equipaje nuevo y alerta de emergencia",
         "Comprobante, incidencias y reprogramación con el pasajero",
-        "Tarifas, cierre quincenal e informes con su marca",
+        "Tarifas, cierre quincenal y pago por conductor, con su marca",
       ],
     },
     companhia: {
       titulo: "Aerolínea",
       itens: [
+        "Inicio con el plazo de la ANAC de cada expediente y lo que requiere acción ahora",
         "Registro del equipaje encontrado por la foto de la etiqueta o sin etiqueta",
         "Consulta, ficha en PDF y búsqueda de la etiqueta en todo el país",
         "Derivación a la empresa asociada en pocos toques",
         "Etapa de la entrega en la ficha, de esperando conductor a entregado",
         "Pasajero avisado por correo y siguiendo por el enlace",
+        "Costos del expediente y encuesta de satisfacción del pasajero",
       ],
     },
   },

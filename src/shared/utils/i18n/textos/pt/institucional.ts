@@ -56,13 +56,13 @@ export const institucional = {
       encaminhar: {
         titulo: "Encaminha para a empresa parceira",
         texto: "Com o número do processo e o endereço, a bagagem vai para a empresa de entrega parceira, que recebe o BDO já confirmado.",
-        alt: "Ficha da bagagem encaminhada, aguardando motorista",
+        alt: "Ficha da bagagem encaminhada, com as etapas da entrega feita pelo parceiro",
       },
       motorista: {
         titulo: "O motorista recebe o aviso e assume",
         texto:
-          "O celular avisa com som que chegou bagagem nova. O motorista assume a entrega, escolhe a rota e inicia a viagem, mesmo sem internet.",
-        alt: "Cartão da bagagem nova no celular do motorista",
+          "O celular avisa com som que chegou bagagem nova. O motorista assume a entrega, escolhe a rota com ou sem pedágio, segue pelo Waze e registra o caminho, mesmo sem internet.",
+        alt: "BDOs disponíveis para assumir no celular do motorista",
       },
       acompanhar: {
         titulo: "O passageiro acompanha no mapa",
@@ -72,12 +72,13 @@ export const institucional = {
       comprovante: {
         titulo: "Comprovante na porta",
         texto:
-          "Foto, assinatura e quem recebeu, com a posição do celular. Se não der para entregar, a ocorrência fica registrada e uma nova tentativa é combinada.",
+          "Foto da mala na porta, foto do BDO assinado e quem recebeu, com a posição do celular. Se não der para entregar, a ocorrência fica registrada e uma nova tentativa é combinada.",
         alt: "Tela de registro do comprovante de entrega",
       },
       fechamento: {
         titulo: "Fechamento quinzenal pronto",
-        texto: "A empresa fecha a quinzena com quilômetros, pedágios e tarifas calculados, e cada motorista confere o próprio relatório.",
+        texto:
+          "A empresa fecha a quinzena com quilômetros, pedágios e tarifas calculados, agenda o pagamento de cada motorista, e cada um confere o próprio relatório.",
         alt: "Relatório quinzenal do motorista, com viagens, quilômetros e valores",
       },
     },
@@ -89,21 +90,25 @@ export const institucional = {
     empresa: {
       titulo: "Empresa de entrega",
       itens: [
-        "BDO recebido por e-mail ou da companhia, ou colado pela empresa",
+        "BDO recebido por e-mail, encaminhado pela companhia ou incluído no painel",
+        "Início com prazo, exceções críticas e motoristas em viagem no mapa",
         "Rotas com alternativas, pedágios e trajeto real registrado",
-        "Painel do dia, aviso de bagagem nova e alerta de emergência",
+        "Carona: malas do mesmo endereço na mesma viagem",
+        "Aviso de bagagem nova e alerta de emergência",
         "Comprovante, ocorrências e reagendamento com o passageiro",
-        "Tarifas, fechamento quinzenal e relatórios com a sua marca",
+        "Tarifas, fechamento quinzenal e pagamento por motorista, com a sua marca",
       ],
     },
     companhia: {
       titulo: "Companhia aérea",
       itens: [
+        "Início com o prazo da ANAC de cada processo e o que pede ação agora",
         "Registro da bagagem encontrada pela foto da etiqueta ou sem etiqueta",
         "Consulta, ficha em PDF e busca da etiqueta em todo o país",
         "Encaminhamento para a empresa parceira em poucos toques",
         "Etapa da entrega na ficha, do aguardando motorista ao entregue",
         "Passageiro avisado por e-mail e acompanhando pelo link",
+        "Custos do processo e pesquisa de satisfação do passageiro",
       ],
     },
   },
