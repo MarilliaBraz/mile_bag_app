@@ -48,13 +48,13 @@ export const institucional = {
         titulo: "It hands the bag over to a partner",
         texto:
           "With the file reference and the address, the bag goes to the partner delivery company, which receives the BDO already confirmed.",
-        alt: "Record of the handed-over bag, waiting for a driver",
+        alt: "Record of the handed-over bag, with the delivery steps recorded by the partner",
       },
       motorista: {
         titulo: "The driver gets the alert and takes it",
         texto:
-          "The phone alerts with a sound that a new bag has arrived. The driver takes the delivery, picks the route and starts the trip, even offline.",
-        alt: "New bag card on the driver's phone",
+          "The phone alerts with a sound that a new bag has arrived. The driver takes the delivery, picks a route with or without tolls, follows it on Waze and records the trip, even offline.",
+        alt: "BDOs available to take on the driver's phone",
       },
       acompanhar: {
         titulo: "The passenger follows on the map",
@@ -64,12 +64,13 @@ export const institucional = {
       comprovante: {
         titulo: "Proof at the door",
         texto:
-          "Photo, signature and who received it, with the phone's position. If it can't be delivered, the issue is recorded and a new attempt is arranged.",
+          "Photo of the bag at the door, photo of the signed BDO and who received it, with the phone's position. If it can't be delivered, the issue is recorded and a new attempt is arranged.",
         alt: "Proof of delivery screen",
       },
       fechamento: {
         titulo: "Fortnightly settlement ready",
-        texto: "The company closes the fortnight with kilometres, tolls and rates calculated, and each driver checks their own report.",
+        texto:
+          "The company closes the fortnight with kilometres, tolls and rates calculated, schedules each driver's payment, and each driver checks their own report.",
         alt: "Driver's fortnightly report, with trips, kilometres and amounts",
       },
     },
@@ -81,21 +82,25 @@ export const institucional = {
     empresa: {
       titulo: "Delivery company",
       itens: [
-        "BDO received by e-mail or from the airline, or pasted by the company",
+        "BDO received by e-mail, handed over by the airline or added in the dashboard",
+        "Home with deadlines, critical exceptions and drivers on the road on the map",
         "Routes with alternatives, tolls and the real trip recorded",
-        "Daily dashboard, new bag alert and emergency alert",
+        "Ride-along: bags for the same address on the same trip",
+        "New bag alert and emergency alert",
         "Proof of delivery, issues and rescheduling with the passenger",
-        "Rates, fortnightly settlement and reports with your brand",
+        "Rates, fortnightly settlement and payment per driver, with your brand",
       ],
     },
     companhia: {
       titulo: "Airline",
       itens: [
+        "Home with the ANAC deadline of each file and what needs action now",
         "Found bags registered from a photo of the tag or without a tag",
         "Search, PDF record and nationwide tag lookup",
         "Handover to the partner company in a few taps",
         "Delivery step on the record, from waiting for a driver to delivered",
         "Passenger notified by e-mail and following through the link",
+        "File costs and passenger satisfaction survey",
       ],
     },
   },
