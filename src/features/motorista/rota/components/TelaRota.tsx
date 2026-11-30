@@ -6,12 +6,13 @@ import { Alerta, Carregando } from "../../../../shared/components/Alerta";
 import { ConfirmarAcao } from "../../../../shared/components/ConfirmarAcao";
 import { Icone } from "../../../../shared/components/Icone";
 import { TelaMotorista } from "../../../../shared/components/TelaMotorista";
+import { useCaminhoViagem } from "../hooks/useCaminhoViagem";
 import { useRota } from "../hooks/useRota";
 import { AjusteDestinoManual } from "./AjusteDestinoManual";
 import { IniciarViagem } from "./IniciarViagem";
 import { useRetiradaFeita } from "../hooks/useRetiradaFeita";
 import { limparRetiradaLocal } from "../../../../shared/utils/retiradaLocal";
-import { ListaRotas, MapaRotas } from "./MapaRotas";
+import { LegendaViagem, ListaRotas, MapaRotas } from "./MapaRotas";
 import { MarcoChegada } from "./MarcoChegada";
 import { NavegarComWaze } from "./NavegarComWaze";
 import { ResumoViagem } from "./ResumoViagem";
@@ -44,6 +45,7 @@ export function TelaRota() {
   const [versaoRotaPropria, setVersaoRotaPropria] = useState(0);
   const [avisoRota, setAvisoRota] = useState<string | null>(null);
   const retiradaFeita = useRetiradaFeita(entregaId ?? "");
+  const caminho = useCaminhoViagem(entregaId ?? "", rota.trajeto?.status === "EM_EXECUCAO");
   // Aviso de quem trouxe até aqui (ex.: retirada registrada ou salva na fila).
   const avisoChegada = (useLocation().state as { aviso?: string } | null)?.aviso;
   const viagemIniciada = !!rota.trajeto;
@@ -173,7 +175,8 @@ export function TelaRota() {
 
           {rota.calculo && (
             <>
-              <MapaRotas calculo={rota.calculo} alternativaSelecionada={alternativaSelecionada} />
+              <MapaRotas calculo={rota.calculo} alternativaSelecionada={alternativaSelecionada} caminho={caminho} />
+              {emExecucao && <LegendaViagem />}
 
               {!rota.trajeto && (
                 <>

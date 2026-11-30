@@ -1,5 +1,5 @@
 import { requisitar } from "../../../../shared/services/httpClient";
-import type { Checkpoint, Coordenada, TipoCheckpoint, TrajetoDetalhado, TrajetoIniciado } from "../types";
+import type { CaminhoViagem, Checkpoint, Coordenada, TipoCheckpoint, TrajetoDetalhado, TrajetoIniciado } from "../types";
 import { caminhoApi } from "../../../../shared/services/caminhoApi";
 
 /** POST /api/v1/entregas/{entregaId}/viagem/iniciar (HU04, FR-001). */
@@ -13,6 +13,11 @@ export function iniciarViagem(entregaId: string, posicao: Coordenada | null): Pr
 /** GET /api/v1/entregas/{entregaId}/viagem (HU04) - 404 quando a viagem ainda não começou. */
 export function consultarTrajeto(entregaId: string): Promise<TrajetoDetalhado> {
   return requisitar<TrajetoDetalhado>(caminhoApi`/api/v1/entregas/${entregaId}/viagem`);
+}
+
+/** GET /api/v1/entregas/{entregaId}/viagem/caminho (frente B1) - caminho já percorrido, em ordem de horário. */
+export function consultarCaminho(entregaId: string): Promise<CaminhoViagem> {
+  return requisitar<CaminhoViagem>(caminhoApi`/api/v1/entregas/${entregaId}/viagem/caminho`);
 }
 
 /** POST /api/v1/entregas/{entregaId}/viagem/checkpoints (HU04; marcos de progresso de HU20). */

@@ -1294,6 +1294,29 @@ dd {
   stroke-opacity: 0.9;
 }
 
+.tracado-percorrido {
+  stroke: var(--confirmacao);
+  stroke-width: 5;
+  stroke-opacity: 0.95;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.legenda-linha {
+  display: inline-block;
+  width: 1.4rem;
+  height: 0.3rem;
+  border-radius: 999px;
+}
+
+.legenda-linha-rota {
+  background: var(--acao);
+}
+
+.legenda-linha-percorrido {
+  background: var(--confirmacao);
+}
+
 .tracado-rota-alternativa {
   stroke: var(--texto-suave);
   stroke-width: 4;

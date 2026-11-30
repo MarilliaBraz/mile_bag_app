@@ -5,7 +5,7 @@ import { useTextos } from "../../../../shared/utils/i18n/idioma";
 import { MapaBase } from "../../../../shared/components/MapaBase";
 import { Vazio } from "../../../../shared/components/Alerta";
 import { Icone } from "../../../../shared/components/Icone";
-import type { CalculoRotas, RotaAlternativa } from "../types";
+import type { CalculoRotas, Coordenada, RotaAlternativa } from "../types";
 import { formatarDistancia, formatarDuracao } from "../utils/formatarRota";
 
 function indiceDaMaisRapida(calculo: CalculoRotas): number {
@@ -18,9 +18,21 @@ function indiceDaMaisRapida(calculo: CalculoRotas): number {
 /**
  * Mapa com a posição do motorista, o endereço de entrega e o caminho de cada alternativa (HU03, FR-001/FR-002). A
  * escolhida fica em destaque; antes da escolha, a mais rápida.
+ *
+ * Em viagem (frente B1), {@code caminho} traz o trajeto já percorrido: ele aparece por cima das rotas, com a posição
+ * atual (o último ponto) em destaque e o ponto de cálculo marcado como início da viagem.
  */
-export function MapaRotas({ calculo, alternativaSelecionada }: { calculo: CalculoRotas; alternativaSelecionada: string | null }) {
+export function MapaRotas({
+  calculo,
+  alternativaSelecionada,
+  caminho = [],
+}: {
+  calculo: CalculoRotas;
+  alternativaSelecionada: string | null;
+  caminho?: Coordenada[];
+}) {
   const t = useTextos().motorista.rota;
+  const posicaoAtual = caminho.at(-1);
   const idEmDestaque = alternativaSelecionada ?? calculo.alternativas[indiceDaMaisRapida(calculo)]?.id;
   // A destacada por último, para ficar por cima das outras.
   const tracados = [...(calculo.tracados ?? [])].sort(
@@ -32,8 +44,9 @@ export function MapaRotas({ calculo, alternativaSelecionada }: { calculo: Calcul
       centro={calculo.destino}
       descricao={t.mapaPosicaoEndereco}
       marcadores={[
-        { posicao: calculo.origem, rotulo: t.suaPosicao },
+        { posicao: calculo.origem, rotulo: posicaoAtual ? t.inicioViagem : t.suaPosicao },
         { posicao: calculo.destino, rotulo: t.enderecoEntrega },
+        ...(posicaoAtual ? [{ posicao: posicaoAtual, rotulo: t.posicaoAtual, destaque: true }] : []),
       ]}
     >
       {tracados.map(({ alternativaId, pontos }) => (
@@ -44,7 +57,28 @@ export function MapaRotas({ calculo, alternativaSelecionada }: { calculo: Calcul
           className={alternativaId === idEmDestaque ? "tracado-rota" : "tracado-rota tracado-rota-alternativa"}
         />
       ))}
+      {caminho.length > 1 && (
+        <Polyline positions={caminho.map((ponto) => [ponto.latitude, ponto.longitude])} className="tracado-percorrido" />
+      )}
     </MapaBase>
+  );
+}
+
+/** Legenda do mapa em viagem (frente B1): a mesma informação das cores, em texto. */
+export function LegendaViagem() {
+  const t = useTextos().motorista.rota;
+  return (
+    <p className="legenda-mapa texto-apoio">
+      <span>
+        <span className="legenda-linha legenda-linha-rota" aria-hidden="true" /> {t.legendaRotaEscolhida}
+      </span>
+      <span>
+        <span className="legenda-linha legenda-linha-percorrido" aria-hidden="true" /> {t.caminhoPercorrido}
+      </span>
+      <span>
+        <span className="legenda-ponto" aria-hidden="true" /> {t.posicaoAtual}
+      </span>
+    </p>
   );
 }
 

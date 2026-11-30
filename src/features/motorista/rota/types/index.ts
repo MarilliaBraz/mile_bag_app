@@ -34,6 +34,12 @@ export type CalculoRotas = {
   tracados?: TracadoAlternativa[];
 };
 
+/** Espelha com.marillia.milebag.business.viagem.model.CaminhoViagemResponse (frente B1). */
+export type CaminhoViagem = {
+  emAndamento: boolean;
+  pontos: (Coordenada & { dataHora: string })[];
+};
+
 /** Espelha com.marillia.milebag.core.geo.TracadoAlternativa. */
 export type TracadoAlternativa = { alternativaId: string; pontos: Coordenada[] };
 
