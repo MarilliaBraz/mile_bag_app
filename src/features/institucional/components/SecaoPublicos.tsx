@@ -1,10 +1,15 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { Icone } from "../../../shared/components/Icone";
 import { useTextos } from "../../../shared/utils/i18n/idioma";
 import { Revelar } from "./Revelar";
 
 type Publico = "empresa" | "companhia";
 const PUBLICOS: Publico[] = ["empresa", "companhia"];
+
+/** Faixas da grade (cartoes-alinhados.css): ícone + título + um item por linha, pelo público com mais itens. */
+function linhasDaGrade(itens: number): CSSProperties {
+  return { "--linhas": itens + 2, "--itens": itens } as CSSProperties;
+}
 
 /** O que cada público ganha (HU38): abas no celular, duas colunas a partir de 900 px (o CSS mostra as duas). */
 export function SecaoPublicos() {
@@ -32,7 +37,7 @@ export function SecaoPublicos() {
             </button>
           ))}
         </div>
-        <div className="inst-publicos">
+        <div className="inst-publicos" style={linhasDaGrade(Math.max(...PUBLICOS.map((p) => t[p].itens.length)))}>
           {PUBLICOS.map((publico, indice) => (
             <div
               key={publico}
