@@ -99,6 +99,20 @@ export const institucional = {
       ],
     },
   },
+  paineis: {
+    titulo: "Paneles de gestión",
+    subtitulo: "Cada perfil abre el sistema y ve, en una frase, cómo está la operación y qué requiere acción ahora.",
+    empresa: {
+      titulo: "Empresa de entrega",
+      texto: "Entregas a tiempo, tiempo de la base a la puerta, costo por maleta, excepciones críticas y conductores en viaje en el mapa.",
+      alt: "Inicio de la empresa de entrega: operación a tiempo, tiempo medio de la base a la puerta, costo por maleta y gráfico de entregas",
+    },
+    companhia: {
+      titulo: "Aerolínea",
+      texto: "Plazo de la ANAC de cada expediente, quién tiene la maleta ahora y la lista de lo que requiere atención primero.",
+      alt: "Inicio de la aerolínea: expedientes dentro del plazo de la ANAC, en atención y vencidos, y la lista Actuar ahora",
+    },
+  },
   diferenciais: {
     titulo: "Pensado para la operación real",
     itens: [

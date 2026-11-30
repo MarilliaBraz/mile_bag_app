@@ -1,0 +1,37 @@
+/* Painéis de gestão (HU38). Arquivo à parte: institucional.css já passa de 800 linhas. */
+.inst-paineis {
+  display: grid;
+  gap: 40px;
+  margin-top: 40px;
+}
+
+.inst-painel h3 {
+  margin: 20px 0 8px;
+  color: var(--inst-marfim);
+}
+
+.inst-painel p {
+  margin: 0;
+  color: var(--inst-texto-suave);
+}
+
+.inst-painel-tela {
+  border-radius: 14px;
+  padding: 6px;
+  background: #060f22;
+  border: 1px solid var(--inst-borda);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.inst-painel-tela img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+@media (min-width: 900px) {
+  .inst-paineis {
+    grid-template-columns: 1fr 1fr;
+  }
+}

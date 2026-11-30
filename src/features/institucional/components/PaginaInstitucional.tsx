@@ -8,6 +8,7 @@ import { RodapeInstitucional } from "./RodapeInstitucional";
 import { SecaoComoComecar } from "./SecaoComoComecar";
 import { SecaoDemonstracao } from "./SecaoDemonstracao";
 import { SecaoDiferenciais } from "./SecaoDiferenciais";
+import { SecaoPaineis } from "./SecaoPaineis";
 import { SecaoProblema } from "./SecaoProblema";
 import { SecaoPublicos } from "./SecaoPublicos";
 import { SecaoTopo } from "./SecaoTopo";
@@ -40,6 +41,7 @@ export function PaginaInstitucional() {
         <SecaoProblema />
         <JornadaDaMala />
         <SecaoPublicos />
+        <SecaoPaineis />
         <SecaoDiferenciais />
         <SecaoComoComecar />
         <SecaoDemonstracao />
