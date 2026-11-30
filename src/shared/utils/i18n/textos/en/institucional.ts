@@ -104,6 +104,20 @@ export const institucional = {
       ],
     },
   },
+  paineis: {
+    titulo: "Management dashboards",
+    subtitulo: "Each profile opens the system and sees, in one sentence, how the operation is doing and what needs action now.",
+    empresa: {
+      titulo: "Delivery company",
+      texto: "On-time deliveries, time from base to door, cost per bag, critical exceptions and drivers on the road on the map.",
+      alt: "Delivery company home: on-time operation, average time from base to door, cost per bag and deliveries chart",
+    },
+    companhia: {
+      titulo: "Airline",
+      texto: "ANAC deadline of each file, who has the bag right now and the list of what needs attention first.",
+      alt: "Airline home: files within the ANAC deadline, at risk and overdue, and the Act now list",
+    },
+  },
   diferenciais: {
     titulo: "Designed for real operations",
     itens: [

@@ -112,6 +112,20 @@ export const institucional = {
       ],
     },
   },
+  paineis: {
+    titulo: "Painéis de gestão",
+    subtitulo: "Cada perfil abre o sistema e vê, numa frase, como está a operação e o que pede ação agora.",
+    empresa: {
+      titulo: "Empresa de entrega",
+      texto: "Entregas no prazo, tempo da base até a porta, custo por mala, exceções críticas e motoristas em viagem no mapa.",
+      alt: "Início da empresa de entrega: operação no prazo, tempo médio da base até a porta, custo por mala e gráfico de entregas",
+    },
+    companhia: {
+      titulo: "Companhia aérea",
+      texto: "Prazo da ANAC de cada processo, quem está com a mala agora e a lista do que precisa de atenção primeiro.",
+      alt: "Início da companhia aérea: processos no prazo da ANAC, em atenção e estourados, e a lista Agir agora",
+    },
+  },
   diferenciais: {
     titulo: "Pensado para a operação real",
     itens: [
