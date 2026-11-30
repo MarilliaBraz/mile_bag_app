@@ -1,0 +1,149 @@
+/*
+ * Ajustes de leitura da página institucional (texto, contraste e tema).
+ * A página é escura por padrão, nas cores da marca. .inst-claro (tema claro escolhido) e .inst-contraste (alto
+ * contraste ligado) trocam as variáveis --inst-* e as poucas cores fixas de institucional.css. O tamanho do texto já
+ * funciona sozinho, porque a página usa rem. Arquivo à parte: institucional.css já passa de 800 linhas.
+ */
+
+/* Botão do cabeçalho e o painel que ele abre */
+.inst-ajustes {
+  position: relative;
+}
+
+.inst-ajustes-botao {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 10px;
+  border: 2px solid var(--inst-borda);
+  background: transparent;
+  color: var(--inst-marfim);
+  cursor: pointer;
+}
+
+.inst-ajustes-botao[aria-expanded="true"] {
+  border-color: var(--inst-dourado);
+}
+
+.inst-ajustes-botao svg {
+  width: 22px;
+  height: 22px;
+}
+
+.inst-ajustes-painel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 60;
+  width: min(360px, calc(100vw - 32px));
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--superficie);
+  color: var(--texto);
+  border: 1px solid var(--borda-suave);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* Celular: o botão fica no meio do cabeçalho, então o painel ocupa a largura da tela, logo abaixo dele */
+@media (max-width: 639px) {
+  .inst-ajustes-painel {
+    position: fixed;
+    top: 72px;
+    left: 16px;
+    right: 16px;
+    width: auto;
+  }
+}
+
+/* Tema claro: marfim da marca no fundo, marinho no texto, dourado escurecido para ter contraste como texto */
+.inst.inst-claro {
+  color-scheme: light;
+  --inst-fundo: #f3f1eb;
+  --inst-fundo-2: #e8e3d6;
+  --inst-cartao: #fbfaf6;
+  --inst-borda: rgba(10, 23, 48, 0.16);
+  --inst-texto: #1d2638;
+  --inst-texto-suave: #4a5468;
+  --inst-marfim: #0a1730;
+  --inst-dourado: #8a6a2b;
+  --inst-dourado-claro: #9c7a36;
+  --inst-sobre-dourado: #ffffff;
+}
+
+.inst-claro .inst-cabecalho {
+  background: rgba(243, 241, 235, 0.94);
+}
+
+.inst-claro .inst-viagem {
+  background: repeating-linear-gradient(90deg, rgba(10, 23, 48, 0.3) 0 6px, transparent 6px 10px);
+}
+
+.inst-claro .inst-jornada-trilho {
+  background: repeating-linear-gradient(to bottom, rgba(10, 23, 48, 0.3) 0 6px, transparent 6px 11px);
+}
+
+.inst-claro .inst-rota-falta {
+  stroke: rgba(10, 23, 48, 0.3);
+}
+
+.inst-claro .seletor-idioma {
+  background: rgba(10, 23, 48, 0.05);
+}
+
+.inst-claro .seletor-idioma button[aria-pressed="true"] {
+  background: rgba(10, 23, 48, 0.14);
+}
+
+.inst-claro .inst-botao-contorno {
+  border-color: rgba(10, 23, 48, 0.45);
+}
+
+.inst-claro .inst-formulario input,
+.inst-claro .inst-formulario textarea,
+.inst-claro .inst-formulario select {
+  border-color: rgba(10, 23, 48, 0.35);
+  background: #ffffff;
+  color: #0c0e13;
+}
+
+.inst-claro .inst-tela,
+.inst-claro .inst-painel-tela {
+  box-shadow: 0 16px 36px rgba(10, 23, 48, 0.18);
+}
+
+/* Alto contraste: fundo branco, texto quase preto, bordas fortes e dourado bem escuro */
+.inst.inst-contraste {
+  --inst-fundo: #ffffff;
+  --inst-fundo-2: #ffffff;
+  --inst-cartao: #ffffff;
+  --inst-borda: #0c0e13;
+  --inst-texto: #0c0e13;
+  --inst-texto-suave: #1d2638;
+  --inst-marfim: #0a1730;
+  --inst-dourado: #5c4410;
+  --inst-dourado-claro: #5c4410;
+  --inst-sobre-dourado: #ffffff;
+}
+
+.inst-contraste .inst-cartao,
+.inst-contraste .inst-ajustes-botao,
+.inst-contraste .inst-botao-contorno {
+  border: 2px solid #0c0e13;
+}
+
+.inst-contraste .inst-cabecalho {
+  background: #ffffff;
+}
+
+.inst-contraste .inst-viagem,
+.inst-contraste .inst-jornada-trilho {
+  background: #0c0e13;
+}
+
+.inst-contraste .inst-formulario input,
+.inst-contraste .inst-formulario textarea,
+.inst-contraste .inst-formulario select {
+  border: 2px solid #0c0e13;
+}

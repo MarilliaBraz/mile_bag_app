@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { SeletorIdioma } from "../../../shared/components/SeletorIdioma";
 import { useTextos } from "../../../shared/utils/i18n/idioma";
 import { Marca, MalaDaMarca } from "../../../shared/components/Marca";
+import { BotaoAjustes } from "./BotaoAjustes";
 
 /**
  * Cabeçalho fixo da página institucional (HU38, RI25): "Entrar" e "Pedir demonstração" ficam visíveis em toda a rolagem.
@@ -29,6 +30,7 @@ export function CabecalhoInstitucional() {
           <div className="inst-cabecalho-idioma">
             <SeletorIdioma />
           </div>
+          <BotaoAjustes />
           <Link to="/login" className="inst-botao inst-botao-contorno">
             {t.entrar}
           </Link>
