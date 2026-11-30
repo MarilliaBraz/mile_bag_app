@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Navigate, useLocation } from "react-router-dom";
 import { obterPapel, obterToken, rotaInicialDo, tokenExpirado } from "../../../shared/services/authStorage";
 import "../institucional.css";
+import "../cartoes-alinhados.css";
 import { CabecalhoInstitucional } from "./CabecalhoInstitucional";
 import { JornadaDaMala } from "./JornadaDaMala";
 import { RodapeInstitucional } from "./RodapeInstitucional";

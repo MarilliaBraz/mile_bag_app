@@ -1,0 +1,61 @@
+/*
+ * Cartões alinhados (regra do projeto): numa mesma linha, todos os cartões têm a mesma altura e as partes internas
+ * (ícone, título, texto, itens) começam na mesma altura. Cada cartão ocupa várias faixas da grade e reaproveita as
+ * faixas dela com subgrid. Arquivo à parte: institucional.css já passa de 800 linhas.
+ */
+
+/* Problema e Diferenciais: ícone, título e texto */
+.inst-cartoes > .inst-cartao {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+}
+
+/* Como começar: número, título e texto (o cartão fica dentro do <li>) */
+.inst-passos > li {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+}
+
+.inst-passos > li > .inst-cartao {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+}
+
+/* Painéis de gestão: tela, título e texto */
+.inst-paineis > .inst-painel {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+}
+
+/*
+ * Públicos: lado a lado só a partir de 900 px. --linhas (ícone + título + itens) e --itens vêm do componente, com o
+ * maior número de itens entre os dois públicos, para cada item ficar na mesma linha do item vizinho.
+ */
+@media (min-width: 900px) {
+  .inst-publicos > .inst-publico {
+    display: grid;
+    grid-row: span var(--linhas);
+    grid-template-rows: subgrid;
+  }
+
+  .inst-publico > .inst-cartao {
+    display: grid;
+    grid-row: span var(--linhas);
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+
+  .inst-publico > .inst-cartao > ul {
+    grid-row: span var(--itens);
+    grid-template-rows: subgrid;
+    row-gap: 12px;
+  }
+}
