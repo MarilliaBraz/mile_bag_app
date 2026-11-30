@@ -38,6 +38,8 @@ export type CalculoRotas = {
 export type CaminhoViagem = {
   emAndamento: boolean;
   pontos: (Coordenada & { dataHora: string })[];
+  /** Endereço de entrega no mapa (frente C2); nulo se a rota não chegou a ser calculada. */
+  destino: Coordenada | null;
 };
 
 /** Espelha com.marillia.milebag.core.geo.TracadoAlternativa. */
