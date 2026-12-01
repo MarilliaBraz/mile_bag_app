@@ -13,6 +13,20 @@ Em validação no ambiente de homologação (`mile_bag_infra/scripts/implantar.s
 
 ### Adicionado
 
+- Seção "Painéis de gestão" na página institucional, com o início da empresa e da companhia (PR #92).
+
+### Alterado
+
+- Página institucional: telas da jornada trocadas pelas telas atuais do sistema (PR #90), textos com as funções
+  atuais (PR #91), cartões em perfeito alinhamento (PR #93) e ajustes de texto, contraste e tema no cabeçalho (PR #94).
+
+## [1.0.0] - 2026-12-01
+
+Versão em produção, marcada pela tag `v1.0.0` no commit `dc2cda5` (PR #89). Inclui as solicitações de mudança
+CR-01 a CR-08 aprovadas em novembro de 2026 (registro em `Gestão de configuração e mudanças`).
+
+### Adicionado
+
 - Página institucional na entrada do sistema (HU38): em `/`, quem ainda não é cliente vê o que o Milebag faz para
   empresas de entrega e companhias aéreas, numa jornada da mala animada pela rolagem com telas reais do app, e pede
   uma demonstração pelo formulário (enviado por e-mail) ou pelo WhatsApp. "Entrar" fica fixo no topo; quem já está
@@ -120,4 +134,5 @@ histórico do Git e nas especificações do `mile_bag_documentacao`.
 - Mapa da rota passa a enquadrar a posição do motorista e o destino.
 - Botão de encerrar a viagem não mostra mais "Encerrando…" enquanto a rota é recalculada.
 
-[0.1.0]: https://github.com/MarilliaBraz/mile_bag_app/releases/tag/v0.1.0
+[Não lançado]: https://github.com/MarilliaBraz/mile_bag_app/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/MarilliaBraz/mile_bag_app/releases/tag/v1.0.0
