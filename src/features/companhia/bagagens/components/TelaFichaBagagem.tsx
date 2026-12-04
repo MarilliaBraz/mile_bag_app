@@ -4,7 +4,7 @@ import { Alerta, Carregando } from "../../../../shared/components/Alerta";
 import { Icone } from "../../../../shared/components/Icone";
 import { MapaBase } from "../../../../shared/components/MapaBase";
 import { Pagina, Painel } from "../../../../shared/components/Pagina";
-import { formatarDataHora, mensagemDeErro } from "../../../../shared/utils/formatar";
+import { formatarDataHora, formatarNumero, mensagemDeErro } from "../../../../shared/utils/formatar";
 import { useTextos } from "../../../../shared/utils/i18n/idioma";
 import { baixarFicha, buscarBagagem } from "../services/bagagensService";
 import type { BagagemEncontrada } from "../types";
@@ -41,6 +41,7 @@ function Dados({ bagagem: b }: { bagagem: BagagemEncontrada }) {
           <Dado rotulo={sem.sinais} valor={d.sinais.map((s) => sem.sinaisOpcoes[s]).join(", ")} />
           <Dado rotulo={sem.marca} valor={d.marca} />
           <Dado rotulo={sem.observacoes} valor={d.observacoes} />
+          <Dado rotulo={sem.peso} valor={d.pesoKg === undefined ? undefined : `${formatarNumero(d.pesoKg, 1)} kg`} />
         </dl>
       </Painel>
     );

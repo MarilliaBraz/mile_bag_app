@@ -2,6 +2,7 @@ import { useId, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Alerta } from "../../../../shared/components/Alerta";
 import { mensagemDeErro } from "../../../../shared/utils/formatar";
+import { lerPesoKg } from "../utils/pesoBagagem";
 import { useTextos } from "../../../../shared/utils/i18n/idioma";
 import { descreverBagagem, lerSemEtiqueta } from "../services/bagagensService";
 import type { BagagemEncontrada, CorBagagem, SinalParticular, TamanhoBagagem, TipoVolume } from "../types";
@@ -24,17 +25,20 @@ function Descricao({ bagagem }: { bagagem: BagagemEncontrada }) {
   const [sinais, setSinais] = useState<SinalParticular[]>([]);
   const [marca, setMarca] = useState("");
   const [observacoes, setObservacoes] = useState("");
+  const [peso, setPeso] = useState("");
   const [aeroporto, setAeroporto] = useState(aeroportoInicial(bagagem));
   const [erro, setErro] = useState<string | null>(null);
   const [registrando, setRegistrando] = useState(false);
-  const completo = tipoVolume && tamanho && cor && aeroporto;
+  const pesoKg = lerPesoKg(peso);
+  const pesoInvalido = pesoKg === null;
+  const completo = tipoVolume && tamanho && cor && aeroporto && !pesoInvalido;
 
   const alternarSinal = (sinal: SinalParticular) =>
     setSinais((atuais) => (atuais.includes(sinal) ? atuais.filter((s) => s !== sinal) : [...atuais, sinal]));
 
   async function registrar(evento: React.FormEvent) {
     evento.preventDefault();
-    if (!tipoVolume || !tamanho || !cor || !aeroporto) {
+    if (!tipoVolume || !tamanho || !cor || !aeroporto || pesoKg === null) {
       return;
     }
     setErro(null);
@@ -47,6 +51,7 @@ function Descricao({ bagagem }: { bagagem: BagagemEncontrada }) {
         sinais,
         marca: marca.trim() || undefined,
         observacoes: observacoes.trim() || undefined,
+        pesoKg,
         aeroportoCodigo: aeroporto,
       });
       navigate(`/companhia/bagagens/${registrada.id}/etiqueta`, {
@@ -141,6 +146,22 @@ function Descricao({ bagagem }: { bagagem: BagagemEncontrada }) {
         />
         <span id={`${uid}-observacoes-ajuda`} className="texto-apoio">
           {t.observacoesAjuda}
+        </span>
+      </div>
+      <div>
+        <label htmlFor={`${uid}-peso`}>{t.peso}</label>
+        <input
+          id={`${uid}-peso`}
+          inputMode="decimal"
+          autoComplete="off"
+          maxLength={5}
+          value={peso}
+          onChange={(e) => setPeso(e.target.value)}
+          aria-invalid={pesoInvalido}
+          aria-describedby={`${uid}-peso-ajuda`}
+        />
+        <span id={`${uid}-peso-ajuda`} className="texto-apoio" role={pesoInvalido ? "alert" : undefined}>
+          {pesoInvalido ? t.pesoInvalido : t.pesoAjuda}
         </span>
       </div>
 

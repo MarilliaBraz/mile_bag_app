@@ -28,6 +28,8 @@ export type DescricaoBagagem = {
   sinais: SinalParticular[];
   marca?: string;
   observacoes?: string;
+  /** Opcional: só ajuda a conferir a bagagem sem etiqueta. */
+  pesoKg?: number;
   codigoSid: string;
 };
 
