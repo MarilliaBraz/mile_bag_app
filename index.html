@@ -28,15 +28,8 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script>
-      // Aplica o tema antes da primeira pintura (sem piscar o claro para quem usa escuro).
-      // Mesma regra e mesma chave de src/shared/utils/preferencias.ts, que assume depois do carregamento.
-      try {
-        var tema = localStorage.getItem("milebag_tema");
-        var escuro = tema === "escuro" || (tema !== "claro" && matchMedia("(prefers-color-scheme: dark)").matches);
-        document.documentElement.dataset.tema = escuro ? "escuro" : "claro";
-      } catch (e) {}
-    </script>
+    <!-- Tema antes da primeira pintura: arquivo proprio (nao inline) para a CSP aceitar so scripts do site. -->
+    <script src="/tema.js"></script>
   </head>
   <body>
     <div id="root"></div>
