@@ -124,6 +124,8 @@ export type EntregaParceiro = {
   emailPassageiro: string | null;
   linkAcompanhamento: string | null;
   fotos: { id: string; tipo: string; dataHora: string | null }[];
+  /** HU40: conferência da etiqueta de cada mala, sem o motorista. Ausente em respostas antigas. */
+  conferencias?: { momento: "RETIRADA" | "ENTREGA"; resultado: "CONFERE" | "DIVERGENTE" | "NAO_CONFERIDA"; dataHora: string }[];
 };
 
 export type TipoCusto = "FRETE" | "VOUCHER" | "REEMBOLSO_EMERGENCIAL" | "INDENIZACAO" | "OUTRO";

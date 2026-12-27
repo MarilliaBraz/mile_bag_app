@@ -14,6 +14,7 @@ import { FotosAvaria } from "../../../../shared/components/FotosAvaria";
 import { Icone } from "../../../../shared/components/Icone";
 import { registrarRetirada } from "../services/retiradaService";
 import { ConferenciaMalas } from "../../painel-entregas/components/ConferenciaMalas";
+import type { ConferenciaInformada } from "../../painel-entregas/types/conferencia";
 
 /**
  * Retirada da bagagem no aeroporto (V48, itens 4 e 5) - a etapa entre assumir e iniciar a viagem: foto obrigatória da
@@ -34,6 +35,8 @@ export function RetirarBagagem() {
   const [enviando, setEnviando] = useState(false);
   // Item 8: o motorista confere as malas antes de registrar a retirada (sem internet, não bloqueia).
   const [malasLiberadas, setMalasLiberadas] = useState(false);
+  // HU40: a etiqueta de cada mala vai junto com o registro, inclusive pela fila offline.
+  const [conferencias, setConferencias] = useState<ConferenciaInformada[]>([]);
   // Retirada já registrada (ou viagem já iniciada): não deixa refazer tudo para só no fim recusar - leva para a rota.
   const retiradaFeita = useRetiradaFeita(entregaId ?? "");
 
@@ -47,7 +50,7 @@ export function RetirarBagagem() {
     const observacaoAvaria = avarias.length > 0 && observacao.trim() ? observacao.trim() : null;
     try {
       const { enfileirado } = await executarOuEnfileirar(
-        () => registrarRetirada(entregaId, { foto, avarias, observacaoAvaria, posicao, dataHora, idLocal }),
+        () => registrarRetirada(entregaId, { foto, avarias, observacaoAvaria, posicao, dataHora, idLocal, conferencias }),
         {
           tipoEvento: "RETIRADA_REGISTRADA",
           payload: {
@@ -59,6 +62,7 @@ export function RetirarBagagem() {
             dataHora,
             latitude: posicao?.latitude ?? null,
             longitude: posicao?.longitude ?? null,
+            conferencias,
           },
         },
       );
@@ -128,7 +132,16 @@ export function RetirarBagagem() {
             )}
           </div>
 
-          {entregaId && <ConferenciaMalas entregaId={entregaId} momento="retirada" aoMudar={setMalasLiberadas} />}
+          {entregaId && (
+            <ConferenciaMalas
+              entregaId={entregaId}
+              momento="retirada"
+              aoMudar={(liberadas, conferidas) => {
+                setMalasLiberadas(liberadas);
+                setConferencias(conferidas);
+              }}
+            />
+          )}
 
           <div className="acao-fixa">
             <button

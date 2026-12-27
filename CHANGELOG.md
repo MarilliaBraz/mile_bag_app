@@ -13,6 +13,9 @@ Em validação no ambiente de homologação (`mile_bag_infra/scripts/implantar.s
 
 ### Adicionado
 
+- Conferência da etiqueta de cada mala na retirada e na entrega (HU40): leitura do código de barras pela câmera ou número
+  digitado, também sem internet. Etiqueta diferente da do BDO não bloqueia: pede o motivo, e a empresa vê o selo "Etiqueta
+  diferente" na tela Entregas. A companhia vê o resultado, sem o nome do motorista. Nova dependência: `@zxing/library`.
 - Seção "Painéis de gestão" na página institucional, com o início da empresa e da companhia (PR #92).
 
 ### Alterado

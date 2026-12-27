@@ -4283,3 +4283,30 @@ button.link-botao:not(:disabled):hover {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
+
+/* ---------- Conferência da etiqueta de cada mala (HU40) ---------- */
+
+.mala-conferencia {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.875rem 0;
+  border-top: 1px solid var(--borda-suave);
+}
+
+.mala-conferencia > div:empty {
+  display: none;
+}
+
+.mala-digitar .linha-acoes > input {
+  flex: 1 1 10rem;
+  min-width: 0;
+}
+
+.leitor-etiqueta {
+  display: block;
+  width: 100%;
+  max-height: 60vh;
+  border-radius: var(--raio);
+  background: #000;
+  object-fit: cover;
+}

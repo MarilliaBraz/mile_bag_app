@@ -17,6 +17,7 @@ import { FotosAvaria } from "../../../../shared/components/FotosAvaria";
 import { PedirMotivoCorrecao } from "../../../../shared/components/PedirMotivoCorrecao";
 import { registrarComprovante } from "../services/comprovanteService";
 import { ConferenciaMalas } from "../../painel-entregas/components/ConferenciaMalas";
+import type { ConferenciaInformada } from "../../painel-entregas/types/conferencia";
 import { encerrarViagemNoAparelho } from "../../../../shared/utils/viagemEmAndamento";
 import { enviarCaminhoPendente } from "../../../../shared/services/caminhoViagem";
 import type { CorrecaoNoFluxo } from "../types";
@@ -63,6 +64,8 @@ export function RegistrarComprovante() {
   const [confirmando, setConfirmando] = useState(false);
   // Item 8: o motorista confere as malas antes de finalizar (sem internet, não bloqueia).
   const [malasLiberadas, setMalasLiberadas] = useState(false);
+  // HU40: a etiqueta de cada mala vai junto com o registro, inclusive pela fila offline.
+  const [conferencias, setConferencias] = useState<ConferenciaInformada[]>([]);
   // V51: voltar a uma etapa concluída pede motivo; cada correção vai junto com a entrega (inclusive sem internet).
   const [correcoes, setCorrecoes] = useState<CorrecaoAberta[]>([]);
   const [liberadas, setLiberadas] = useState<ReadonlySet<EtapaNoFluxo>>(new Set());
@@ -162,6 +165,7 @@ export function RegistrarComprovante() {
             idLocal,
             justificativaDivergencia,
             correcoes: correcoesFeitas,
+            conferencias,
           }),
         {
           tipoEvento: "COMPROVANTE_REGISTRADO",
@@ -180,6 +184,7 @@ export function RegistrarComprovante() {
             avarias: await fotosParaFila(avarias),
             observacaoAvaria,
             correcoes: correcoesFeitas,
+            conferencias,
           },
         },
       );
@@ -326,7 +331,16 @@ export function RegistrarComprovante() {
         )}
       </div>
 
-      {entregaId && <ConferenciaMalas entregaId={entregaId} momento="entrega" aoMudar={setMalasLiberadas} />}
+      {entregaId && (
+        <ConferenciaMalas
+          entregaId={entregaId}
+          momento="entrega"
+          aoMudar={(liberadas, conferidas) => {
+            setMalasLiberadas(liberadas);
+            setConferencias(conferidas);
+          }}
+        />
+      )}
 
       {divergencia ? (
         <JustificativaDivergencia mensagem={divergencia} aoReenviar={(justificativa) => enviar(justificativa)} ocupado={enviando} />
