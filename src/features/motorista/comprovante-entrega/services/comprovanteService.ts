@@ -23,6 +23,9 @@ export function registrarComprovante(entregaId: string, dados: DadosComprovante)
   if (dados.correcoes && dados.correcoes.length > 0) {
     formulario.append("correcoes", JSON.stringify(dados.correcoes));
   }
+  if (dados.conferencias.length > 0) {
+    formulario.append("conferencias", JSON.stringify(dados.conferencias));
+  }
   if (dados.justificativaDivergencia) {
     formulario.append("justificativaDivergencia", dados.justificativaDivergencia);
   }

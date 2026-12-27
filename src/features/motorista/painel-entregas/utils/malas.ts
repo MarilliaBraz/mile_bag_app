@@ -1,19 +1,36 @@
 import type { ItemPainelDetalhe } from "../types";
 
-/** Uma linha do quadro "confira as malas": o BDO, quantas malas ele tem (nulo se não informa) e se é carona. */
-export type MalasDoBdo = { bdoNumero: string | null; quantidade: number | null; carona: boolean };
+/** As malas de um BDO: quantas são (nulo se não informa), as etiquetas e se viaja como carona. */
+export type MalasDoBdo = {
+  bdoNumero: string | null;
+  quantidade: number | null;
+  carona: boolean;
+  /** HU40: como no BDO, separadas por vírgula. */
+  etiquetas: string | null;
+  caronaId: string | null;
+};
 
-/** Item 8: as malas da entrega e das caronas, e o total quando todos os BDOs informam a quantidade. */
-export function malasParaConferir(entrega: ItemPainelDetalhe): { linhas: MalasDoBdo[]; total: number | null } {
-  const linhas: MalasDoBdo[] = [
-    { bdoNumero: entrega.bdoNumero, quantidade: entrega.quantidadeMalas ?? null, carona: false },
+/** Item 8: as malas da entrega e das caronas. */
+export function malasParaConferir(entrega: ItemPainelDetalhe): MalasDoBdo[] {
+  return [
+    {
+      bdoNumero: entrega.bdoNumero,
+      quantidade: entrega.quantidadeMalas ?? null,
+      carona: false,
+      etiquetas: entrega.etiquetaBagagem,
+      caronaId: null,
+    },
     ...entrega.bagagensCarona.map((carona) => ({
       bdoNumero: carona.bdoNumero ?? null,
       quantidade: carona.quantidadeMalas ?? null,
       carona: true,
+      etiquetas: carona.etiquetaBagagem,
+      caronaId: carona.id,
     })),
   ];
-  const informadas = linhas.every((linha) => linha.quantidade != null);
-  const total = informadas ? linhas.reduce((soma, linha) => soma + (linha.quantidade ?? 0), 0) : null;
-  return { linhas, total };
+}
+
+/** O total de malas, quando todos os BDOs informam a quantidade. */
+export function totalDeMalas(linhas: MalasDoBdo[]): number | null {
+  return linhas.every((linha) => linha.quantidade != null) ? linhas.reduce((soma, linha) => soma + (linha.quantidade ?? 0), 0) : null;
 }

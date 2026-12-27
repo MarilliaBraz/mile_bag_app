@@ -6,6 +6,12 @@ import { useTextos } from "../../../../shared/utils/i18n/idioma";
 import { baixarFotoEntrega, obterEntregaParceiro } from "../services/bagagensService";
 import type { BagagemEncontrada, EntregaParceiro } from "../types";
 
+const SELO_CONFERENCIA = {
+  CONFERE: "selo selo-sucesso",
+  DIVERGENTE: "selo selo-erro",
+  NAO_CONFERIDA: "selo selo-info",
+} as const;
+
 /** Miniatura de uma foto da entrega: o arquivo exige autorização, então vira um endereço local do navegador. */
 function FotoEntrega({ bagagemId, foto, rotulo }: { bagagemId: string; foto: EntregaParceiro["fotos"][number]; rotulo: string }) {
   const t = useTextos().companhia.entregaParceiro;
@@ -75,7 +81,7 @@ export function EntregaParceiroPainel({ bagagem }: { bagagem: BagagemEncontrada 
       ? { rotulo: t.naoEntregue, quando: entrega.naoEntregueEm, falhou: true }
       : { rotulo: t.entregue, quando: entrega.entregueEm },
   ];
-  const { comprovante } = entrega;
+  const { comprovante, conferencias = [] } = entrega;
   return (
     <Painel titulo={t.titulo} descricao={t.descricao}>
       <ol className="passos-entrega">
@@ -160,6 +166,21 @@ export function EntregaParceiroPainel({ bagagem }: { bagagem: BagagemEncontrada 
         </dl>
       ) : (
         <p className="texto-apoio">{t.semComprovante}</p>
+      )}
+
+      <h3>{t.conferencia}</h3>
+      {conferencias.length === 0 ? (
+        <p className="texto-apoio">{t.semConferencia}</p>
+      ) : (
+        <ul className="lista">
+          {conferencias.map((conferencia, indice) => (
+            <li key={`${conferencia.momento}-${conferencia.dataHora}-${indice}`}>
+              <strong>{t.momentosConferencia[conferencia.momento]}</strong>{" "}
+              <span className={SELO_CONFERENCIA[conferencia.resultado]}>{t.resultadosConferencia[conferencia.resultado]}</span>{" "}
+              <span className="texto-apoio">{formatarDataHora(conferencia.dataHora)}</span>
+            </li>
+          ))}
+        </ul>
       )}
 
       <h3>{t.fotos}</h3>

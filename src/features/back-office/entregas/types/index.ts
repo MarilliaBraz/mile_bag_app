@@ -23,6 +23,8 @@ export type EntregaGestao = {
   mesmoEnderecoQue?: string[];
   /** V60: dia em que a empresa pagou a entrega ao motorista (só vem na busca pelo número; a paga sai da lista). */
   pagoEm?: string | null;
+  /** HU40: alguma etiqueta lida não é a do BDO (o detalhe está no histórico). Ausente em respostas antigas. */
+  etiquetaDivergente?: boolean;
 };
 
 export type TipoEventoRastreabilidade =
@@ -41,7 +43,9 @@ export type TipoEventoRastreabilidade =
   /** V52: a empresa trocou a base do BDO; `descricao` "GYN -> BSB", `detalhe` o motivo. */
   | "BASE_ALTERADA"
   /** V59: a empresa corrigiu os dados do passageiro; `descricao` "Endereco: antes -> depois; ...", `detalhe` o motivo. */
-  | "DADOS_ALTERADOS";
+  | "DADOS_ALTERADOS"
+  /** HU40: etiqueta de uma mala conferida; `descricao` é o momento e o resultado (RETIRADA_CONFERE...). */
+  | "ETIQUETA_CONFERIDA";
 
 /** Espelha EventoRastreabilidade: um fato da vida da mala, na ordem em que aconteceu. */
 export type EventoRastreabilidade = {

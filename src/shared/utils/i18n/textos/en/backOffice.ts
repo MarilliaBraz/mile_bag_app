@@ -701,6 +701,7 @@ export const backOffice: Textos["backOffice"] = {
     eventos: {
       BDO_RECEBIDO: "BDO received",
       DADOS_ALTERADOS: "Passenger details corrected",
+      ETIQUETA_CONFERIDA: "Tag checked",
       BASE_ALTERADA: "BDO base changed",
       CORRECAO: "Step corrected",
       SEGUNDA_VIA_ENVIADA: "BDO copy sent by e-mail",
@@ -726,6 +727,15 @@ export const backOffice: Textos["backOffice"] = {
       RECEBEDOR: "Who signed",
       AVARIAS_ENTREGA: "Delivery damage",
     } as Record<string, string>,
+    conferencias: {
+      RETIRADA_CONFERE: "At pickup: matches",
+      RETIRADA_DIVERGENTE: "At pickup: different from the BDO",
+      RETIRADA_NAO_CONFERIDA: "At pickup: not checked",
+      ENTREGA_CONFERE: "At delivery: matches",
+      ENTREGA_DIVERGENTE: "At delivery: different from the BDO",
+      ENTREGA_NAO_CONFERIDA: "At delivery: not checked",
+    } as Record<string, string>,
+    etiquetaDivergente: "Tag mismatch",
     corrigida: "Corrected",
     pendente: (minutos) => `Pending for ${minutos} min`,
     faltam: (minutos) => `${minutos} min left to take`,

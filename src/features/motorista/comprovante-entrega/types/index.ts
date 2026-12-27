@@ -1,3 +1,4 @@
+import type { ConferenciaInformada } from "../../painel-entregas/types/conferencia";
 import type { Coordenada } from "../../../../shared/components/MapaBase";
 
 /** Espelha com.marillia.milebag.business.comprovante.model.ComprovanteEntregaResponse. */
@@ -26,6 +27,8 @@ export type DadosComprovante = {
   justificativaDivergencia?: string | null;
   /** V51: etapas que o motorista voltou e corrigiu antes de finalizar, com motivo. */
   correcoes?: CorrecaoNoFluxo[];
+  /** HU40: conferência da etiqueta de cada mala. */
+  conferencias: ConferenciaInformada[];
 };
 
 /** Espelha com.marillia.milebag.business.correcao.model.CorrecaoInformada (V51). */
